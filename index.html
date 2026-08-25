@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>京阪神奈 5天4夜完整行程與美食指南</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --accent-color: #e53e3e;
+            --secondary-color: #2b6cb0;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --sub-text: #718096;
+            --border-color: #e2e8f0;
+            --badge-bg: #fefcbf;
+            --badge-text: #744210;
+            --snack-border: #ed8936;
+            --backup-bg: #f7fafc;
+            --backup-border: #a0aec0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 15px 10px 40px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+            color: white;
+            padding: 24px 16px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin: 0 0 8px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Nav Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 6px 2px 12px;
+            margin-bottom: 15px;
+            scrollbar-width: thin;
+        }
+
+        .nav-tab {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--sub-text);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-tab:hover {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .nav-tab.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        /* Action Toolbar */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 0 4px;
+        }
+
+        .btn-action {
+            background-color: #edf2f7;
+            border: 1px solid #cbd5e0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            color: #4a5568;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-action:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* Cards & Sections */
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .day-title {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 12px;
+            margin-top: 0;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 18px;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .time-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Food Cards */
+        .food-card {
+            background-color: #ffffff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 12px 14px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-sm);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .food-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .food-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .tabelog-score {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 0.8rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-weight: 700;
+            border: 1px solid #f6e05e;
+            white-space: nowrap;
+        }
+
+        .meta-info {
+            font-size: 0.88rem;
+            color: var(--sub-text);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        .meta-info strong {
+            color: var(--text-color);
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            background-color: #ebf8ff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid #bee3f8;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .map-btn:hover {
+            background-color: #3182ce;
+            color: white;
+        }
+
+        /* Specific Food Types */
+        .backup-food {
+            border-left-color: var(--backup-border);
+            background-color: var(--backup-bg);
+            opacity: 0.95;
+        }
+
+        .snack-food {
+            border-left-color: var(--snack-border);
+            background-color: #fffaf0;
+        }
+
+        /* Notes & Summaries */
+        .note-box {
+            background-color: #ebf8ff;
+            border: 1px solid #bee3f8;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-top: 14px;
+            color: #2b6cb0;
+        }
+
+        .summary-card {
+            background-color: #f0fff4;
+            border: 1px solid #c6f6d5;
+        }
+
+        .summary-card .day-title {
+            border-left-color: #38a169;
+            color: #276749;
+        }
+
+        ul.summary-list {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+
+        ul.summary-list li {
+            margin-bottom: 8px;
+            font-size: 0.93rem;
+        }
+
+        /* Print Style */
+        @media print {
+            body { background: white; padding: 0; }
+            .nav-tabs, .toolbar, .map-btn { display: none !important; }
+            .day-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>關西自由行 完整行程與美食指南</h1>
+        <p class="subtitle">大本營：OMO7 大阪 | 景點：神戶・USJ・寶塚・奈良・心齋橋</p>
+    </header>
+
+    <!-- Nav Tabs -->
+    <div class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" onclick="filterDay('all')">全部行程</button>
+        <button class="nav-tab" onclick="filterDay('day1')">Day 1 神戶/空庭/心齋橋</button>
+        <button class="nav-tab" onclick="filterDay('day2')">Day 2 USJ</button>
+        <button class="nav-tab" onclick="filterDay('day3')">Day 3 寶塚/寶可夢中心</button>
+        <button class="nav-tab" onclick="filterDay('day4')">Day 4 奈良/新世界</button>
+        <button class="nav-tab" onclick="filterDay('day5')">Day 5 難波/KIX</button>
+        <button class="nav-tab" onclick="filterDay('summary')">交通總結</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <button class="btn-action" onclick="toggleBackups()">👁️ 切換/隱藏備案餐廳</button>
+        <button class="btn-action" onclick="window.print()">🖨️ 列印 / 存為 PDF</button>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-card day-section" id="day1">
+        <h2 class="day-title">9/16（三）神戶機場 → OMO7 → 空庭溫泉 → 心齋橋逛街</h2>
+        
+        <div class="section-title"><span class="time-badge">11:45</span>抵達神戶機場 UKB</div>
+        <p><strong>交通路線：</strong>神戶機場 → Port Liner 到三宮 → JR 三宮到大阪 → JR 大阪到新今宮 → OMO7</p>
+        <p><em>※ 抵達 OMO7 後先寄放行李，稍微整理後直接出發放鬆泡湯！</em></p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【早餐】黑毛和牛 くasked（神戶機場店）</span>
+                <span class="tabelog-score">Tabelog 3.25</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>06:30–20:00</div>
+            <div class="meta-info"><strong>地址：</strong>神戶市中央區神戸空港1（Terminal 2F）</div>
+            <div class="meta-info"><strong>交通：</strong>神戶機場入境後，直接步行至航廈 2 樓美食區。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=黑毛和牛+神戶機場" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【早餐備案】上島珈琲店 (神戶機場店)</span>
+                <span class="tabelog-score">Tabelog 3.21</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>06:30–20:30</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=上島珈琲店+神戶機場" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">14:00–17:30</span>空庭溫泉放鬆休息</div>
+        <p><strong>交通路線：</strong>OMO7／JR 新今宮 → JR 弁天町 → 步行到大阪灣塔、空庭溫泉</p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【午餐】空庭溫泉 殿下茶屋 / 浮世亭</span>
+                <span class="tabelog-score">Tabelog 3.22</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>11:30–22:00（L.O. 21:00）</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市港區弁天1-2-3（空庭溫泉 2F）</div>
+            <div class="meta-info"><strong>交通：</strong>空庭溫泉館內直接享用日式定食或輕食。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=空庭溫泉" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card snack-food">
+            <div class="food-header">
+                <span class="food-name">【推薦點心】空庭溫泉 殿下茶屋 (芭菲與霜淇淋)</span>
+                <span class="tabelog-score">Tabelog 3.22</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>11:30–22:00｜空庭溫泉 2F 熟食區內。</div>
+        </div>
+
+        <div class="section-title"><span class="time-badge">18:00–21:00</span>心齋橋 / 道頓堀 市區逛街</div>
+        <p><strong>交通路線：</strong>JR 弁天町 → JR 新今宮（轉乘御堂筋線/南海電鐵）/ 或直接從弁天町搭 Osaka Metro 中央線至本町轉御堂筋線至心齋橋/難波。</p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【晚餐】大阪燒 美津の (Mizuno)</span>
+                <span class="tabelog-score">Tabelog 3.68</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>米其林推薦、Threads 爆紅山藥燒</div>
+            <div class="meta-info"><strong>營業時間：</strong>11:00–21:00</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市中央區道頓堀1-4-15</div>
+            <div class="meta-info"><strong>交通：</strong>難波站出站後步行約 5 分鐘抵達道頓堀商店街。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=美津の+道頓堀" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【晚餐備案】味乃家 大阪燒</span>
+                <span class="tabelog-score">Tabelog 3.71</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>11:00–22:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=味乃家+難波" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="note-box">
+            <strong>💡 彈性提示：</strong>先去空庭溫泉能立刻消除機上疲勞，洗完澡換上浴衣拍照後，晚上神清氣爽地去心齋橋逛街買東西、吃熱騰騰的大阪燒！
+        </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card day-section" id="day2">
+        <h2 class="day-title">9/17（四）USJ 全天</h2>
+        
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【早餐】Onigiri Gorichan (おにぎり ごりちゃん 難波店)</span>
+                <span class="tabelog-score">Tabelog 3.42</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>Threads 爆紅現包爆餡日式飯糰</div>
+            <div class="meta-info"><strong>營業時間：</strong>08:00–20:00</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市中央區難波千日前14-17</div>
+            <div class="meta-info"><strong>交通：</strong>從 OMO7 步行至 Osaka Metro「動物園前站」搭乘御堂筋線至「難波站」，步行約 4 分鐘。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=おにぎり+ごりちゃん+難波店" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【早餐備案】南海蕎麥 (新今宮店)</span>
+                <span class="tabelog-score">Tabelog 3.32</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>07:00–21:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=南海そば+新今宮店" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">全天</span>日本環球影城 USJ</div>
+        <p><strong>交通路線：</strong>搭乘 OMO7 免費接駁車（去程建議 08:00、回程可搭 18:50）。<br>
+        <em>※ 若玩更晚：Universal City → JR 西九條 → JR 大阪環狀線 → 新今宮。</em></p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【午餐】奇諾比奧咖啡店 (Toadstool Cafe)</span>
+                <span class="tabelog-score">Tabelog 3.36</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>隨園區營業（需入園抽整理券）</div>
+            <div class="meta-info"><strong>地址：</strong>USJ 超級任天堂世界區內</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kinopio's+Cafe+USJ" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【午餐備案】三根掃帚 (Three Broomsticks)</span>
+                <span class="tabelog-score">Tabelog 3.31</span>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Three+Broomsticks+USJ" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card snack-food">
+            <div class="food-header">
+                <span class="food-name">【推薦點心】Mario Cafe & Store (瑪利歐鬆餅三明治)</span>
+                <span class="tabelog-score">Tabelog 3.35</span>
+            </div>
+            <div class="meta-info"><strong>地點：</strong>USJ 好萊塢區主幹道旁</div>
+        </div>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【晚餐】風雲兒 (Universal Citywalk 大阪店)</span>
+                <span class="tabelog-score">Tabelog 3.42</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>東京新宿超狂濃厚魚介豚骨沾麵</div>
+            <div class="meta-info"><strong>營業時間：</strong>11:00–23:00</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市此花區島屋6-2-61（Universal Citywalk 3F）</div>
+            <div class="meta-info"><strong>交通：</strong>出 USJ 園區大門後，順著影城大道步行約 2 分鐘，進入 Universal Citywalk 商場 3 樓。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=風雲兒+Universal+Citywalk" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【晚餐備案】鶴橋風月 大阪燒 (Citywalk店)</span>
+                <span class="tabelog-score">Tabelog 3.22</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>11:00–23:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=鶴橋風月+Universal+Citywalk" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card day-section" id="day3">
+        <h2 class="day-title">9/18（五）寶塚巡禮 → 大阪梅田 / 寶可夢中心</h2>
+        
+        <div class="section-title"><span class="time-badge">08:30</span>從 OMO7 出發</div>
+        <p><strong>交通路線：</strong>JR 新今宮 → JR 大阪 → JR 寶塚（車程約 50–60 分鐘）。到寶塚站後步行約 10 分鐘至紀念館。</p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【早餐】Onigiri-ya (おにぎり家 JR大阪站店)</span>
+                <span class="tabelog-score">Tabelog 3.25</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>新潟產米現做飯糰，適合轉乘購買</div>
+            <div class="meta-info"><strong>營業時間：</strong>07:00–21:00</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市北區梅田3-1-1（JR 大阪站中央剪票口附近）</div>
+            <div class="meta-info"><strong>交通：</strong>於 JR 大阪站轉乘時，中央剪票口（Central Concourse）大廳內即可看到。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=おにぎり家+JR大阪站" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【早餐備案】Drip-X-Cafe (JR 大阪站店)</span>
+                <span class="tabelog-score">Tabelog 3.36</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>07:30–22:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Drip-X-Cafe+JR大阪站" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">10:00–12:00</span>手塚治虫紀念館</div>
+        <p><em>官方時間：09:30～17:00（16:30 最後入館）</em></p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【午餐】Sandwich LE MANS (ルマン 花之道店)</span>
+                <span class="tabelog-score">Tabelog 3.58</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>寶塚劇團指定必吃爆紅厚蛋三明治</div>
+            <div class="meta-info"><strong>營業時間：</strong>09:00–18:30（週三公休）</div>
+            <div class="meta-info"><strong>地址：</strong>兵庫縣寶塚市榮町1-6-2（花之道 Cerca 1F）</div>
+            <div class="meta-info"><strong>交通：</strong>從「JR 寶塚站」或「阪急寶塚站」出站，沿花之道步行約 5 分鐘進入花之道 Cerca 商場 1 樓。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=ルマン+花之道店" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【午餐備案】Tea House SARAH (英式紅茶/鹹派館)</span>
+                <span class="tabelog-score">Tabelog 3.56</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>10:00–21:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Tea+House+SARAH+寶塚" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">13:30–15:30</span>花之道、寶塚大劇場周邊散步</div>
+
+        <div class="food-card snack-food">
+            <div class="food-header">
+                <span class="food-name">【推薦點心】寶塚牛奶 (Takarazuka Milk)</span>
+                <span class="tabelog-score">Tabelog 3.42</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>09:00–18:00｜兵庫縣寶塚市梅野町1-47</div>
+            <div class="meta-info"><strong>交通：</strong>從「阪急寶塚南口站」出站步行約 2 分鐘。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Takarazuka+Milk+寶塚" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">16:30–19:30</span>回到大阪梅田 / 寶可夢中心 (Pokemon Center Osaka)</div>
+        <p><strong>交通路線：</strong>JR 寶塚站 → JR 大阪站（直達梅田商圈）。</p>
+        <p><em>📍 寶可夢中心位置：大丸百貨梅田店（Daimaru Umeda）13 樓。同層樓還有 Nintendo Osaka 任天堂旗艦店及海賊王專賣店！</em></p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【晚餐】炭火燒鳥 八榮亭 (Yaeitei 上店/下店)</span>
+                <span class="tabelog-score">Tabelog 3.52</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>明治時代創立的老字號職人備長炭燒鳥</div>
+            <div class="meta-info"><strong>營業時間：</strong>17:00–22:00</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市浪速區恵美須東3-5-2</div>
+            <div class="meta-info"><strong>交通：</strong>從梅田搭 JR 環狀線或御堂筋線回新今宮/新世界享用。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=八榮亭+新世界" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【晚餐備案】風雲兒 沾麵 (梅田店) / 八重勝 串炸</span>
+                <span class="tabelog-score">Tabelog 3.50+</span>
+            </div>
+            <div class="meta-info"><strong>說明：</strong>若逛完寶可夢中心想直接在梅田用餐，也可選擇梅田車站周邊美食。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=風雲兒+梅田" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-card day-section" id="day4">
+        <h2 class="day-title">9/19（六）奈良一日遊 → 新世界/通天閣夜遊</h2>
+        
+        <div class="section-title"><span class="time-badge">08:00</span>出發</div>
+        <p><strong>交通路線：</strong>JR 新今宮 → JR 奈良（搭乘大和路快速，約 40–50 分鐘）。到站後步行或搭公車前往奈良公園。</p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【早餐】象印食堂 (Zojirushi Shokudo 難波店)</span>
+                <span class="tabelog-score">Tabelog 3.51</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>電子鍋頂級米飯吃到飽，附日式烤魚</div>
+            <div class="meta-info"><strong>營業時間：</strong>08:00–10:30（早餐時段）</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市中央區難波1-8-16（Namba SkyO 6F）</div>
+            <div class="meta-info"><strong>交通：</strong>從 OMO7 步行至南海「新今宮站」搭至南海「難波站」，直通 Namba SkyO 大樓搭電梯至 6 樓。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=象印食堂+難波" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【早餐備案】喫茶 Palace (新今宮站前復古朝食)</span>
+                <span class="tabelog-score">Tabelog 3.26</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>07:00–18:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=喫茶Palace+新今宮" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">白天行程</span>奈良公園 → 東大寺 → 二月堂 → 餵鹿散步 → 奈良町</div>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【午餐】面鬥庵 (Mentoan)</span>
+                <span class="tabelog-score">Tabelog 3.52</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>奈良名物豆皮福袋烏龍麵</div>
+            <div class="meta-info"><strong>營業時間：</strong>11:00–15:00（售完即止）</div>
+            <div class="meta-info"><strong>地址：</strong>奈良縣奈良市橋本町30-1</div>
+            <div class="meta-info"><strong>交通：</strong>從「JR 奈良站」東口沿三條通步行約 15 分鐘，位於餅飯殿センター街商店街入口。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=麵闘庵+奈良" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【午餐備案】志津香 釜飯 (公園店)</span>
+                <span class="tabelog-score">Tabelog 3.53</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>11:00–19:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=志津香+釜飯+奈良" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card snack-food">
+            <div class="food-header">
+                <span class="food-name">【推薦點心】中谷堂 (現打高速麻糬大福)</span>
+                <span class="tabelog-score">Tabelog 3.65</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>10:00–19:00｜奈良縣奈良市橋本町29</div>
+            <div class="meta-info"><strong>交通：</strong>位於三條通與餅飯殿商店街交叉口（面鬥庵斜前方）。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=中谷堂+奈良" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">17:00–21:00</span>返回大阪，新世界 / 通天閣商圈夜遊散步</div>
+        <p><strong>交通路線：</strong>JR 奈良站 → JR 新今宮站。出站後步行至 OMO7 隔壁的新世界商圈（通天閣、ジャンジャン橫丁）。</p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【晚餐】大起水產 旋轉壽司 (新世界店)</span>
+                <span class="tabelog-score">Tabelog 3.35</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>鳥取境港直送厚切鮪魚與鮭魚</div>
+            <div class="meta-info"><strong>營業時間：</strong>11:00–22:00</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市浪速區恵美須東2-1-24</div>
+            <div class="meta-info"><strong>交通：</strong>從 JR「新今宮站」步行約 7 分鐘（位於通天閣南側主要幹道上）。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=大起水產+新世界店" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【晚餐備案】燒肉 萬野 (Yakiniku Manno 新世界店)</span>
+                <span class="tabelog-score">Tabelog 3.45</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>17:00–23:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=燒肉萬野+新世界" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card day-section" id="day5">
+        <h2 class="day-title">9/20（日）難波神社 → 心齋橋 → 關西機場</h2>
+        
+        <div class="section-title"><span class="time-badge">07:30</span>退房寄放行李</div>
+        <p><strong>交通路線：</strong>08:00 從 OMO7 步行至 Osaka Metro 動物園前站 → 御堂筋線至心齋橋站。</p>
+
+        <div class="section-title"><span class="time-badge">08:20–09:00</span>參拜難波神社</div>
+        <p><em>從心齋橋站 3 號出口步行約 5 分鐘（位於心齋橋與本町之間）。</em></p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【早餐】丸福咖啡店 (千日前本店)</span>
+                <span class="tabelog-score">Tabelog 3.51</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>昭和風法式吐司與濃咖啡</div>
+            <div class="meta-info"><strong>營業時間：</strong>08:00–22:00</div>
+            <div class="meta-info"><strong>地址：</strong>大阪市中央區千日前1-9-1</div>
+            <div class="meta-info"><strong>交通：</strong>從 Osaka Metro「心齋橋站」步行約 8 分鐘，或「日本橋站」B20 出口步行約 3 分鐘。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=丸福咖啡店+千日前本店" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【早餐備案】喫茶店 英國屋 (心齋橋本店)</span>
+                <span class="tabelog-score">Tabelog 3.25</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>08:00–21:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=英國屋+心齋橋本店" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card snack-food">
+            <div class="food-header">
+                <span class="food-name">【外帶點心】陸郎老爺爺起司蛋糕 (Rikuro-ojisan 難波本店)</span>
+                <span class="tabelog-score">Tabelog 3.59</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>09:00–20:00｜大阪市中央區難波3-2-28</div>
+            <div class="meta-info"><strong>交通：</strong>難波站 11 號出口步行 1 分鐘，可外帶至機場享用。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=りくろーおじさんの店+なんば本店" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">10:15–12:30</span>返回 OMO7 取行李並前往機場</div>
+        <p><strong>交通路線：</strong>10:15 搭御堂筋線回動物園前取行李 → 11:00 步行至南海新今宮站 → 搭乘南海電鐵空港急行（約 40–45 分鐘）→ 12:00–12:30 抵達 KIX 第 1 航廈。</p>
+
+        <div class="food-card">
+            <div class="food-header">
+                <span class="food-name">【午餐】麵屋 慶次 (Menya Keiji - KIX 第一航廈店)</span>
+                <span class="tabelog-score">Tabelog 3.23</span>
+            </div>
+            <div class="meta-info"><strong>特色：</strong>離境前最後一碗濃厚魚介沾麵</div>
+            <div class="meta-info"><strong>營業時間：</strong>07:00–22:00</div>
+            <div class="meta-info"><strong>地址：</strong>關西國際機場 T1 第一航廈 2F Tasty Street</div>
+            <div class="meta-info"><strong>交通：</strong>抵達關西機場站後，經聯絡天橋進入 T1 第一航廈 2 樓 Tasty Street 美食街。</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=麺屋慶次+關西機場" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="food-card backup-food">
+            <div class="food-header">
+                <span class="food-name">【午餐備案】築地銀章魚燒 (Gindaco KIX 店)</span>
+                <span class="tabelog-score">Tabelog 3.22</span>
+            </div>
+            <div class="meta-info"><strong>營業時間：</strong>07:00–22:00</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=築地銀だこ+關西機場" target="_blank" class="map-btn">📍 Google 地圖搜尋</a>
+        </div>
+
+        <div class="section-title"><span class="time-badge">15:10</span>班機起飛（搭乘星宇航空於機上享用晚餐）</div>
+
+        <div class="note-box">
+            <strong>⏰ 最後一天關鍵時間提醒：</strong><br>
+            ・心齋橋最晚逛到 10:15<br>
+            ・最晚 11:00 離開 OMO7<br>
+            ・12:30 前抵達關西機場 KIX T1
+        </div>
+    </div>
+
+    <!-- Final Summary -->
+    <div class="day-card day-section summary-card" id="summary">
+        <h2 class="day-title">全程交通總結</h2>
+        <ul class="summary-list">
+            <li><strong>神戶機場 → OMO7：</strong>Port Liner → 三宮 → JR → 大阪／新今宮</li>
+            <li><strong>空庭溫泉：</strong>OMO7 → JR 新今宮 → 弁天町</li>
+            <li><strong>USJ：</strong>OMO7 → 免費接駁車（或 JR 環狀線轉西九條）</li>
+            <li><strong>寶塚：</strong>OMO7 → JR 新今宮 → 大阪 → 寶塚</li>
+            <li><strong>寶可夢中心：</strong>JR 大阪站直接連接大丸百貨梅田店 13F</li>
+            <li><strong>奈良：</strong>OMO7 → JR 新今宮 → JR 奈良（搭乘大和路快速）</li>
+            <li><strong>難波神社：</strong>OMO7 → 御堂筋線（動物園前 → 心齋橋）</li>
+            <li><strong>關西機場：</strong>OMO7 → 南海新今宮 → 南海電鐵空港急行 → 關西機場</li>
+        </ul>
+        <div class="note-box" style="background-color: #f0fff4; border-color: #c6f6d5; color: #276749;">
+            💡 <strong>票券建議：</strong>建議全程準備 ICOCA 卡，搭乘 JR、Osaka Metro 及南海電鐵皆暢行無阻。
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterDay(dayId) {
+        // Update nav tabs
+        const tabs = document.querySelectorAll('.nav-tab');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Show/hide sections
+        const sections = document.querySelectorAll('.day-section');
+        sections.forEach(sec => {
+            if (dayId === 'all') {
+                sec.style.display = 'block';
+            } else {
+                sec.style.display = (sec.id === dayId) ? 'block' : 'none';
+            }
+        });
+    }
+
+    let showBackups = true;
+    function toggleBackups() {
+        showBackups = !showBackups;
+        const backups = document.querySelectorAll('.backup-food');
+        backups.forEach(el => {
+            el.style.display = showBackups ? 'block' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>
